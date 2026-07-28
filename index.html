@@ -240,6 +240,7 @@
 
   /* ---------- Resultado ---------- */
   .resultado-medalha{ font-size:80px; margin-bottom:6px; text-align:center; }
+  .resultado-medalha img{ width:140px; height:140px; border-radius:50%; display:block; margin:0 auto; }
   .resultado-titulo{ font-family:var(--fonte-titulo); font-size:clamp(20px,4.5vw,28px); text-align:center; color:var(--amarelo); margin-bottom:6px; }
   .resultado-stats{
     display:grid; grid-template-columns:repeat(2,1fr); gap:10px 24px; max-width:380px; margin:14px auto 20px;
@@ -1204,14 +1205,8 @@
     tocarVitoria();
     const totalRespondidas = acertos + erros;
     const aproveitamento = totalRespondidas>0 ? Math.round((acertos/totalRespondidas)*100) : 0;
-    let medalha='🏅', nomeMedalha='Continue praticando!';
-    if(aproveitamento>=90){ medalha='💎'; nomeMedalha='Medalha de Diamante!'; }
-    else if(aproveitamento>=75){ medalha='🥇'; nomeMedalha='Medalha de Ouro!'; }
-    else if(aproveitamento>=55){ medalha='🥈'; nomeMedalha='Medalha de Prata!'; }
-    else if(aproveitamento>=35){ medalha='🥉'; nomeMedalha='Medalha de Bronze!'; }
-
-    document.getElementById('resultado-medalha').textContent = medalha;
-    document.getElementById('resultado-titulo').textContent = `${nomeAluno}, ${nomeMedalha}`;
+    document.getElementById('resultado-medalha').innerHTML = `<img src="${FOTO_MEDALHA}" alt="Professor Bruno Dias">`;
+    document.getElementById('resultado-titulo').textContent = `${nomeAluno}, NÓS TRUPICA MAIS NÃO CAI!!!`;
     document.getElementById('resultado-stats').innerHTML = `
       <div>Pontuação<b>${pontuacao}</b></div>
       <div>Acertos<b>${acertos}</b></div>
